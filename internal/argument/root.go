@@ -39,6 +39,7 @@ type CommandHandlers struct {
 	WfHandler      func(args *WorkflowArgs)
 	KeypairHandler func(args *KeypairArgs)
 	EncryptHandler func(args *EncryptArgs)
+	UpgradeHandler func()
 }
 
 // Verbose is a global flag for verbose logging
@@ -59,6 +60,7 @@ func NewNadleehCliParser(handlers *CommandHandlers) *cobra.Command {
 	addEncryptCmd(rootCmd, handlers)
 	addKeypairCmd(rootCmd, handlers)
 	addWfCmd(rootCmd, handlers)
+	addUpgradeCmd(rootCmd, handlers)
 
 	return rootCmd
 }

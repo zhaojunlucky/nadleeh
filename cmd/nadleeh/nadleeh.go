@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"nadleeh/pkg/common"
+	"nadleeh/pkg/versioncheck"
 	"nadleeh/pkg/workflow/core"
 	"nadleeh/pkg/workflow/runner"
 
@@ -87,6 +88,9 @@ func main() {
 	}
 	log.Infof("nadleeh %s (%s) - https://gundamz.net/nadleeh/", common.Version, common.BuildDate)
 
+	// Non-blocking version check
+	versioncheck.CheckAndWarn(common.Version)
+
 	handlers := &argument.CommandHandlers{
 		RunHandler: func(args *argument.RunArgs) {
 			if argument.Verbose {
@@ -114,6 +118,7 @@ func main() {
 			}
 			encrypt.Encrypt(args)
 		},
+		UpgradeHandler: upgradeHandler,
 	}
 
 	rootCmd := argument.NewNadleehCliParser(handlers)
